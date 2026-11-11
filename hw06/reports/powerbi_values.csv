@@ -1,0 +1,84 @@
+measure,slice,value
+AUM (naive SUM),grand_total,566681084542.4800000000
+Ending AUM,grand_total,12729572078.8600000000
+Ending Clients,grand_total,2325.0000000000
+Avg AUM per Client,grand_total,5475084.7651010700
+Ending AUM LY,grand_total,10644971737.0000000000
+Ending AUM PM,grand_total,12211162447.9400000000
+Avg Monthly AUM,grand_total,9444684742.3746700000
+AUM YoY %,grand_total,0.1958295798
+AUM MoM %,grand_total,0.0424537494
+Fee Yield (bps),grand_total,43.3419618977
+Organic Growth Rate,grand_total,0.0307599714
+AUM-Weighted Alpha,grand_total,0.0144799468
+Top 10 Client Share,grand_total,0.0615892675
+Alpha Signal,grand_total,In line
+Ending AUM,year=2020,8130190789.3700000000
+Ending AUM LY,year=2020,
+AUM YoY %,year=2020,
+Avg Monthly AUM,year=2020,7379299895.3016600000
+Fee Yield (bps),year=2020,43.3267384218
+Organic Growth Rate,year=2020,
+AUM-Weighted Alpha,year=2020,-0.0068017028
+Alpha Signal,year=2020,In line
+Ending AUM,year=2021,10010301949.1100000000
+Ending AUM LY,year=2021,8130190789.3700000000
+AUM YoY %,year=2021,0.2312505584
+Avg Monthly AUM,year=2021,9135353821.8891700000
+Fee Yield (bps),year=2021,42.9593558883
+Organic Growth Rate,year=2021,0.0062002107
+AUM-Weighted Alpha,year=2021,-0.0015743692
+Alpha Signal,year=2021,In line
+Ending AUM,year=2022,9308159286.5300000000
+Ending AUM LY,year=2022,10010301949.1100000000
+AUM YoY %,year=2022,-0.0701420063
+Avg Monthly AUM,year=2022,9591147070.3733300000
+Fee Yield (bps),year=2022,44.1748879661
+Organic Growth Rate,year=2022,0.0075496535
+AUM-Weighted Alpha,year=2022,0.0284940699
+Alpha Signal,year=2022,Outperforming
+Ending AUM,year=2023,10644971737.0000000000
+Ending AUM LY,year=2023,9308159286.5300000000
+AUM YoY %,year=2023,0.1436172727
+Avg Monthly AUM,year=2023,9829302608.9983300000
+Fee Yield (bps),year=2023,43.1117068175
+Organic Growth Rate,year=2023,0.0083266774
+AUM-Weighted Alpha,year=2023,0.0176890471
+Alpha Signal,year=2023,In line
+Ending AUM,year=2024,12729572078.8600000000
+Ending AUM LY,year=2024,10644971737.0000000000
+AUM YoY %,year=2024,0.1958295798
+Avg Monthly AUM,year=2024,11288320315.3108000000
+Fee Yield (bps),year=2024,43.1543441090
+Organic Growth Rate,year=2024,0.0072816591
+AUM-Weighted Alpha,year=2024,0.0144799468
+Alpha Signal,year=2024,In line
+Ending AUM,tier=HNW|2024,2548521154.3300000000
+Avg AUM per Client,tier=HNW|2024,3709637.7792285300
+Ending AUM LY,tier=HNW|2024,2130154150.4200000000
+AUM YoY %,tier=HNW|2024,0.1964022199
+Fee Yield (bps),tier=HNW|2024,61.3857195794
+Organic Growth Rate,tier=HNW|2024,0.0118429956
+AUM-Weighted Alpha,tier=HNW|2024,0.0139880428
+Alpha Signal,tier=HNW|2024,In line
+Top 10 Client Share,tier=HNW|2024,0.0313967475
+Ending AUM,tier=Retail|2024,533452497.8900000000
+Avg AUM per Client,tier=Retail|2024,382677.5451147780
+Ending AUM LY,tier=Retail|2024,447795648.6700000000
+AUM YoY %,tier=Retail|2024,0.1912855774
+Fee Yield (bps),tier=Retail|2024,82.8105364654
+Organic Growth Rate,tier=Retail|2024,0.0986701138
+AUM-Weighted Alpha,tier=Retail|2024,0.0240410089
+Alpha Signal,tier=Retail|2024,Outperforming
+Top 10 Client Share,tier=Retail|2024,0.0183482183
+Ending AUM,tier=UHNW|2024,9647598426.6400000000
+Avg AUM per Client,tier=UHNW|2024,39539337.8140984000
+Ending AUM LY,tier=UHNW|2024,8067021937.9100000000
+AUM YoY %,tier=UHNW|2024,0.1959306050
+Fee Yield (bps),tier=UHNW|2024,36.1422128493
+Organic Growth Rate,tier=UHNW|2024,0.0010042865
+AUM-Weighted Alpha,tier=UHNW|2024,0.0140966253
+Alpha Signal,tier=UHNW|2024,In line
+Top 10 Client Share,tier=UHNW|2024,0.0812642675
+Ending AUM PM,month=2024-12,12211162447.9400000000
+AUM MoM %,month=2024-12,0.0424537494

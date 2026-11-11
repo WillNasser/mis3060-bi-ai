@@ -172,4 +172,51 @@ RETURN
 
 ## Part C: Design questions
 
-*(To be completed with pandas evidence.)*
+All numbers below are reproduced by `scripts/02_part_c_evidence.py` (pandas, from the Wildcat Capital Clean CSVs).
+
+### (a) Ending AUM vs SUMX over clients
+
+- `Ending AUM` with no filters: **$12,729,572,078.86**.
+- `SUMX ( VALUES ( dim_client[client_id] ), [Ending AUM] )`: **$13,149,297,713.80**.
+- Difference: **$419,725,634.94**.
+
+**Why they differ.** `Ending AUM` finds one last snapshot date for the whole firm (2024-12-01) and adds the balances on that date. The `SUMX` version evaluates `[Ending AUM]` once per client, and each client's "last snapshot" is that client's own last date. 175 of the 2,500 clients with snapshots stopped appearing before December 2024 (13 last appeared in 2022 and 162 in 2023). `SUMX` still adds their final balance, and the sum of those 175 last balances is exactly $419,725,634.94, which is the gap.
+
+**Which answers "How much do we manage today?"** `Ending AUM`. It counts only the 2,325 clients still in the latest snapshot. The `SUMX` number includes balances of clients who have already left, so it overstates what Wildcat manages today.
+
+### (b) Why Fee Yield (bps) is lower than the ICE 9 Effective Fee Rate, 2024
+
+- `Fee Yield (bps)` for 2024 = fees x 12 x 10,000 / sum of snapshot `aum` = $48,714,005.93 x 12 x 10,000 / $135,459,843,783.73 = **43.15 bps**.
+- The same fees over the sum of `fact_fees[aum_basis]` ($128,385,303,527.10) = **45.53 bps**.
+
+**Cause.** Where a fee row exists, `aum_basis` equals the snapshot `aum` exactly (ratio 1.000000), so the two denominators only differ in coverage. Of 27,900 client-months in the 2024 snapshots, **1,684 (6.0%) have no fee row**. They hold **$7.07B, or 5.2% of 2024 AUM**. `Fee Yield` divides by all snapshot AUM, including that unbilled 5.2%, so it comes out lower. 43.15 / 45.53 = 0.948, matching the 5.2% gap. No fee row exists without a matching snapshot.
+
+**Data limitation.** The fee table does not cover every client-month in the snapshot table. The data cannot say whether the missing months are AUM that is legitimately not fee-bearing or fee records that are missing, so `Fee Yield` is a conservative measure of what Wildcat earns on all assets, and an `aum_basis`-based rate is a measure of what it earns on assets that were billed.
+
+### (c) Why AUM-Weighted Alpha uses the last snapshot only and excludes suspects
+
+**Last snapshot only.** `active_alpha_ytd` is a year-to-date figure that restarts each January. Adding or averaging it across months would count the same performance several times and mix different year-to-date windows. At the last snapshot (2024-12-01) each client's value is a single, comparable reading. For comparison, a simple average of the valid rows over all 60 months is 0.17%, which does not describe any real period.
+
+**Excluding `is_return_suspect = 1`.** At the last snapshot 148 of 2,325 rows are flagged. Their alpha ranges from -120.9% to +7,133.8%, which are not credible returns, yet they are only 0.12% of AUM.
+
+| Version (last snapshot, 2024-12-01) | Value |
+|---|---:|
+| AUM-weighted, suspects excluded (the measure) | 1.448% |
+| Simple mean, same 2,177 rows | 0.879% |
+| AUM-weighted, suspects included | 1.668% |
+| Simple mean, suspects included | 15.562% |
+
+The weighting matters because larger accounts should count for more, and a simple mean treats a small account the same as a large one (0.879% vs 1.448%). Leaving the suspects in raises the weighted value by about 0.22 percentage points even though they hold 0.12% of AUM, and it would push a simple mean to 15.6%.
+
+### (d) Organic Growth Rate by client tier, 2024
+
+| Tier | AUM YoY % | Organic Growth Rate | Net flows | Net flows as share of $ growth |
+|---|---:|---:|---:|---:|
+| HNW | 19.64% | 1.18% | $25.2M | 6.0% |
+| Retail | 19.13% | 9.87% | $44.2M | 51.6% |
+| UHNW | 19.59% | 0.10% | $8.1M | 0.5% |
+| All | 19.58% | 0.73% | $77.5M | 3.7% |
+
+**What it says.** All three tiers grew by about 19% in 2024, but the share of that growth from new money differs sharply. For the firm as a whole, net flows of $77.5M explain only 3.7% of the $2.08B increase in AUM. For HNW and UHNW, which hold most of the assets, almost none of the growth comes from net deposits. Retail is the only tier where new money matters (about half of its growth), but it is only about 4% of AUM, so it adds little in dollars.
+
+**What it does not say.** Organic growth measures only Deposit minus Withdrawal transactions. It does not say what produced the other 96% of growth. Market returns are one candidate, and the near-identical YoY rates across tiers fit a common driver, but that is an inference, since the data here cannot separate market performance from dividends, transfers, or fees. It also does not show how many clients were added or lost, and it covers only one year.

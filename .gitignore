@@ -30,6 +30,7 @@ secrets.*
 *.csv
 !hw*/*.csv
 !hw*/reports/*.csv
+!hw*/data/*.csv
 *.xlsx
 *.parquet
 *.h5

@@ -40,7 +40,10 @@ for name, group in in_year.groupby("advisor"):
 scorecard = pd.DataFrame(rows).sort_values("aum_m", ascending=False)
 
 below = int((scorecard["Flag"] == "Below firm").sum())
-st.title(f"{below} of {len(scorecard)} advisors are more than 2 bps below the firm fee rate")
+total = len(scorecard)
+noun = "advisor" if total == 1 else "advisors"
+verb = "is" if below == 1 or total == 1 else "are"
+st.title(f"{below} of {total} {noun} {verb} more than 2 bps below the firm fee rate")
 st.caption(
     f"Firm effective fee rate in {year}: {firm_rate:.1f} bps (all regions, same tier filter). "
     "Gap = advisor rate minus firm rate."
@@ -71,12 +74,13 @@ cards[3].metric("Effective Fee Rate", f"{effective_fee_rate_bps(current):.1f} bp
 
 left, right = st.columns([3, 2])
 
-trend = history.groupby("month", as_index=False)["ending_aum"].sum()
+# Selected year only; history keeps all years for the growth calculation above.
+trend = current.groupby("month", as_index=False)["ending_aum"].sum()
 fig = go.Figure(go.Scatter(
     x=trend["month"], y=trend["ending_aum"] / 1e6, mode="lines", line_color=ACCENT,
     hovertemplate="%{x|%b %Y}: $%{y:.1f}M<extra></extra>",
 ))
-fig.update_layout(title=f"Latest AUM: {money(trend['ending_aum'].iloc[-1])} (all years shown)",
+fig.update_layout(title=f"{advisor} AUM at the end of {year}: {money(trend['ending_aum'].iloc[-1])}",
                   margin=dict(l=10, r=10, t=50, b=10), height=420)
 fig.update_yaxes(rangemode="tozero", tickprefix="$", ticksuffix="M")
 left.plotly_chart(fig, width="stretch")

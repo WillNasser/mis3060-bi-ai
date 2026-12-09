@@ -125,8 +125,9 @@ st.caption(
     "performance, plus fees and other cash effects, so it is not pure market return."
 )
 
-# AUM trend: AUM is added within each month only, never across months.
-trend = monthly.groupby("month", as_index=False)["ending_aum"].sum()
+# AUM trend for the selected year only. AUM is added within each month only,
+# never across months. (monthly keeps all years for the growth calculations above.)
+trend = monthly[monthly["year"] == year].groupby("month", as_index=False)["ending_aum"].sum()
 first, last = trend.iloc[0], trend.iloc[-1]
 fig = go.Figure(go.Scatter(
     x=trend["month"], y=trend["ending_aum"] / 1e9, mode="lines", line_color=ACCENT,
@@ -134,7 +135,7 @@ fig = go.Figure(go.Scatter(
 ))
 fig.update_layout(
     title=(f"AUM went from {money(first['ending_aum'])} ({first['month']:%b %Y}) to "
-           f"{money(last['ending_aum'])} ({last['month']:%b %Y}), all years"),
+           f"{money(last['ending_aum'])} ({last['month']:%b %Y})"),
     margin=dict(l=10, r=10, t=50, b=10), height=350,
 )
 fig.update_yaxes(rangemode="tozero", tickprefix="$", ticksuffix="B")
